@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dr. Six-Seven — Heart Repair Adventure (Safe)</title>
+  <meta name="description" content="Safe, GitHub Pages ready heart-surgery simulator for 7th graders." />
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:;">
+  <style>
+    :root{--bg:#eef6fb;--card:#fff;--accent:#e74c3c;--muted:#536878;}
+    html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,var(--bg),#f9fdff);color:#0f1724}
+    .container{max-width:1120px;margin:18px auto;padding:12px}
+    .header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;color:var(--accent)}
+    #gameWrap{display:grid;grid-template-columns:720px 360px;gap:16px;margin-top:14px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 8px 30px rgba(15,25,40,0.06)}
+    .toolbox{display:flex;flex-direction:column;gap:10px}
+    .toolCard{cursor:grab;padding:8px;border-radius:8px;background:#fff;border:1px solid #eef4fb}
+    #ecgCanvas{width:100%;height:80px;background:#000;border-radius:8px;display:block}
+    .btn{padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e6eef6;cursor:pointer;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Dr. Six-Seven — Heart Repair Adventure (Safe)</h1>
+        <div style="color:#536878;font-size:13px">Cartoony + semi-realistic • Guided • For GitHub Pages</div>
+      </div>
+      <div>
+        <button id="muteBtn" class="btn">🔊 Sound</button>
+      </div>
+    </div>
+
+    <div id="gameWrap">
+      <section class="card" id="gameArea">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+          <div style="width:64px;height:64px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center">
+            <div style="font-weight:700;color:#6b2b00">Dr.<br>6-7</div>
+          </div>
+          <div id="drSpeech" style="background:#fff;padding:10px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,0.04)">
+            Welcome! Click any tool to enable sound & music. Step 1: use the Scalpel.
+          </div>
+        </div>
+
+        <div id="heartArea" style="height:420px;border-radius:10px;background:linear-gradient(#fbfdff,#f5fbff);display:flex;align-items:center;justify-content:center;padding:8px">
+          <div id="svgPlaceholder">Loading heart...</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <div class="toolbox" id="toolbox">
+            <div class="toolCard" data-tool="scalpel" tabindex="0">Scalpel</div>
+            <div class="toolCard" data-tool="retractor" tabindex="0">Retractor</div>
+            <div class="toolCard" data-tool="clip" tabindex="0">Clamp</div>
+            <div class="toolCard" data-tool="suture" tabindex="0">Suture</div>
+            <button id="restartBtn" class="btn" style="margin-top:8px">🔁 Restart</button>
+          </div>
+          <div style="flex:1">
+            <div id="messageBox" style="padding:10px;background:#fff;border-radius:8px">Step 1 of 4 — Make a careful incision</div>
+            <canvas id="ecgCanvas" style="margin-top:12px"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" id="uiPanel">
+        <div style="font-weight:700;margin-bottom:8px">Vitals & Progress</div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <div style="flex:1;padding:8px;border-radius:8px;background:linear-gradient(180deg,#072033,#083b52);color:#fff;text-align:center">
+            <div id="hrVal">♥ 75</div><small>Heart Rate</small>
+          </div>
+          <div style="flex:1;padding:8px;border-radius:8px;background:linear-gradient(180deg,#11342b,#0b553f);color:#fff;text-align:center">
+            <div id="bpVal">BP 120/78</div><small>Blood Pressure</small>
